@@ -1,0 +1,113 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "BRD Orchestrator Manager", "nodeCategory": "agent"},
+    {"id": "email_agent", "type": "Agent", "label": "Email Extraction Agent", "nodeCategory": "agent"},
+    {"id": "slack_agent", "type": "Agent", "label": "Slack Extraction Agent", "nodeCategory": "agent"},
+    {"id": "doc_agent", "type": "Agent", "label": "Document Analysis Agent", "nodeCategory": "agent"},
+    {"id": "synthesis_agent", "type": "Agent", "label": "BRD Synthesis Agent", "nodeCategory": "agent"},
+    {"id": "editor_agent", "type": "Agent", "label": "BRD Editor Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Generated BRD", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "email_agent"},
+    {"source": "manager_agent", "target": "slack_agent"},
+    {"source": "manager_agent", "target": "doc_agent"},
+    {"source": "manager_agent", "target": "synthesis_agent"},
+    {"source": "input_node", "target": "editor_agent"},
+    {"source": "manager_agent", "target": "output_node"},
+    {"source": "editor_agent", "target": "output_node"}
+  ],
+  "agents": [
+    {
+      "node_id": "email_agent",
+      "agent_id": "699a8c6b1676293aa91a97bd",
+      "name": "Email Extraction Agent",
+      "description": "Fetches Gmail threads matching project query, filters noise, extracts requirements, decisions, stakeholder feedback, and timelines with source metadata.",
+      "role": "Email data extraction specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "is_sub_agent": true,
+      "manager": "manager_agent"
+    },
+    {
+      "node_id": "slack_agent",
+      "agent_id": "699a8c6cc2eec05acd279db7",
+      "name": "Slack Extraction Agent",
+      "description": "Retrieves Slack channel history, filters project-irrelevant messages, extracts requirements, decisions, and concerns with thread/user citations.",
+      "role": "Slack communication extraction specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["SLACK_FETCH_CONVERSATION_HISTORY", "SLACK_LIST_ALL_CHANNELS"],
+      "is_sub_agent": true,
+      "manager": "manager_agent"
+    },
+    {
+      "node_id": "doc_agent",
+      "agent_id": "699a8c281676293aa91a97b7",
+      "name": "Document Analysis Agent",
+      "description": "Processes uploaded documents (PDFs, DOCX, TXT), extracts structured requirements, assumptions, and constraints with page/section citations.",
+      "role": "Document analysis and requirement extraction specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "is_sub_agent": true,
+      "manager": "manager_agent"
+    },
+    {
+      "node_id": "synthesis_agent",
+      "agent_id": "699a8c8cc2eec05acd279db9",
+      "name": "BRD Synthesis Agent",
+      "description": "Compiles all extracted data into a structured BRD with Executive Summary, Business Objectives, Stakeholder Analysis, Requirements, Assumptions, Success Metrics, Timeline, Traceability Matrix, and Sentiment Summary.",
+      "role": "Business Requirements Document synthesis and conflict detection specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "is_sub_agent": true,
+      "manager": "manager_agent"
+    },
+    {
+      "node_id": "manager_agent",
+      "agent_id": "699a8cb5c2eec05acd279dbb",
+      "name": "BRD Orchestrator",
+      "description": "Coordinates data extraction sub-agents across all sources (Gmail, Slack, Documents), aggregates filtered results, routes to synthesis sub-agent, and returns complete BRD with conflict flags and citations.",
+      "role": "BRD generation orchestrator and coordinator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "is_manager": true,
+      "managed_agents": [
+        "699a8c6b1676293aa91a97bd",
+        "699a8c6cc2eec05acd279db7",
+        "699a8c281676293aa91a97b7",
+        "699a8c8cc2eec05acd279db9"
+      ]
+    },
+    {
+      "node_id": "editor_agent",
+      "agent_id": "699a8cb51676293aa91a97bf",
+      "name": "BRD Editor Agent",
+      "description": "Accepts natural language edit commands to modify specific BRD sections. Maintains document context and applies targeted revisions while preserving structure, citations, and formatting. Can export finalized BRD as PDF/DOCX.",
+      "role": "BRD document editor and revision specialist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "file_output": true,
+      "is_independent": true
+    }
+  ]
+}

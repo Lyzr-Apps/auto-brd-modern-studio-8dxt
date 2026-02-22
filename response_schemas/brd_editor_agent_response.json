@@ -1,0 +1,44 @@
+{
+  "agent_name": "BRD Editor Agent",
+  "agent_id": "699a8cb51676293aa91a97bf",
+  "description": "Accepts natural language edit commands to modify specific BRD sections. Maintains document context and applies targeted revisions while preserving structure, citations, and formatting. Can export finalized BRD as PDF/DOCX.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "edited_sections": [
+      {
+        "section_name": "string",
+        "updated_content": "string",
+        "change_description": "string"
+      }
+    ],
+    "edit_summary": "string",
+    "warnings": [
+      "string"
+    ],
+    "full_brd_updated": "string"
+  },
+  "example_response": {
+    "edited_sections": [
+      {
+        "section_name": "sample string",
+        "updated_content": "sample string",
+        "change_description": "sample string"
+      }
+    ],
+    "edit_summary": "sample string",
+    "warnings": [
+      "sample string"
+    ],
+    "full_brd_updated": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

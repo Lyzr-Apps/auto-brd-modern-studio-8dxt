@@ -1,0 +1,66 @@
+{
+  "app_name": "BRD Generator Pro",
+  "created_at": "2026-02-22",
+  "status": "agents_created",
+  "agent_ids": {
+    "email_extraction_agent": "699a8c6b1676293aa91a97bd",
+    "slack_extraction_agent": "699a8c6cc2eec05acd279db7",
+    "document_analysis_agent": "699a8c281676293aa91a97b7",
+    "brd_synthesis_agent": "699a8c8cc2eec05acd279db9",
+    "brd_orchestrator_manager": "699a8cb5c2eec05acd279dbb",
+    "brd_editor_agent": "699a8cb51676293aa91a97bf"
+  },
+  "manager_agent_id": "699a8cb5c2eec05acd279dbb",
+  "managed_agents": {
+    "699a8cb5c2eec05acd279dbb": [
+      "699a8c6b1676293aa91a97bd",
+      "699a8c6cc2eec05acd279db7",
+      "699a8c281676293aa91a97b7",
+      "699a8c8cc2eec05acd279db9"
+    ]
+  },
+  "independent_agents": {
+    "brd_editor_agent": "699a8cb51676293aa91a97bf"
+  },
+  "agent_capabilities": {
+    "699a8c6b1676293aa91a97bd": {
+      "type": "text",
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "file_output": false
+    },
+    "699a8c6cc2eec05acd279db7": {
+      "type": "text",
+      "tools": ["SLACK_FETCH_CONVERSATION_HISTORY", "SLACK_LIST_ALL_CHANNELS"],
+      "file_output": false
+    },
+    "699a8c281676293aa91a97b7": {
+      "type": "text",
+      "tools": [],
+      "file_output": false
+    },
+    "699a8c8cc2eec05acd279db9": {
+      "type": "text",
+      "tools": [],
+      "file_output": false
+    },
+    "699a8cb5c2eec05acd279dbb": {
+      "type": "text",
+      "tools": [],
+      "file_output": false,
+      "is_manager": true
+    },
+    "699a8cb51676293aa91a97bf": {
+      "type": "file",
+      "tools": [],
+      "file_output": true
+    }
+  },
+  "response_schemas": {
+    "email_extraction_agent": "response_schemas/email_extraction_agent_response.json",
+    "slack_extraction_agent": "response_schemas/slack_extraction_agent_response.json",
+    "document_analysis_agent": "response_schemas/document_analysis_agent_response.json",
+    "brd_synthesis_agent": "response_schemas/brd_synthesis_agent_response.json",
+    "brd_orchestrator_manager": "response_schemas/brd_orchestrator_response.json",
+    "brd_editor_agent": "response_schemas/brd_editor_agent_response.json"
+  }
+}

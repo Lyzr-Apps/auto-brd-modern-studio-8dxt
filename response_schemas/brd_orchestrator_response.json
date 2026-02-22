@@ -1,0 +1,188 @@
+{
+  "agent_name": "BRD Orchestrator",
+  "agent_id": "699a8cb5c2eec05acd279dbb",
+  "description": "Coordinates data extraction sub-agents across all sources (Gmail, Slack, Documents), aggregates filtered results, routes to synthesis sub-agent, and returns complete BRD with conflict flags and citations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "brd": {
+      "executive_summary": "string",
+      "business_objectives": [
+        {
+          "objective": "string",
+          "description": "string",
+          "source_citations": "string"
+        }
+      ],
+      "stakeholder_analysis": [
+        {
+          "stakeholder": "string",
+          "role": "string",
+          "concerns": "string",
+          "sentiment": "string"
+        }
+      ],
+      "functional_requirements": [
+        {
+          "id": "string",
+          "requirement": "string",
+          "priority": "string",
+          "source_citations": "string"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "id": "string",
+          "requirement": "string",
+          "category": "string",
+          "source_citations": "string"
+        }
+      ],
+      "assumptions": [
+        {
+          "assumption": "string",
+          "source_citations": "string"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint": "string",
+          "source_citations": "string"
+        }
+      ],
+      "success_metrics": [
+        {
+          "metric": "string",
+          "target": "string",
+          "source_citations": "string"
+        }
+      ],
+      "timeline": [
+        {
+          "milestone": "string",
+          "target_date": "string",
+          "dependencies": "string",
+          "source_citations": "string"
+        }
+      ],
+      "traceability_matrix": [
+        {
+          "requirement_id": "string",
+          "requirement_summary": "string",
+          "source_type": "string",
+          "source_reference": "string"
+        }
+      ],
+      "stakeholder_sentiment_summary": "string"
+    },
+    "conflicts": [
+      {
+        "conflict_id": "string",
+        "description": "string",
+        "source_a": "string",
+        "source_a_excerpt": "string",
+        "source_b": "string",
+        "source_b_excerpt": "string",
+        "affected_section": "string",
+        "suggested_resolution": "string"
+      }
+    ],
+    "metadata": {
+      "total_sources_analyzed": "number",
+      "total_requirements_extracted": "number",
+      "total_conflicts_detected": "number",
+      "generation_timestamp": "string"
+    }
+  },
+  "example_response": {
+    "brd": {
+      "executive_summary": "sample string",
+      "business_objectives": [
+        {
+          "objective": "sample string",
+          "description": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "stakeholder_analysis": [
+        {
+          "stakeholder": "sample string",
+          "role": "sample string",
+          "concerns": "sample string",
+          "sentiment": "sample string"
+        }
+      ],
+      "functional_requirements": [
+        {
+          "id": "sample string",
+          "requirement": "sample string",
+          "priority": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "non_functional_requirements": [
+        {
+          "id": "sample string",
+          "requirement": "sample string",
+          "category": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "assumptions": [
+        {
+          "assumption": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "success_metrics": [
+        {
+          "metric": "sample string",
+          "target": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "timeline": [
+        {
+          "milestone": "sample string",
+          "target_date": "sample string",
+          "dependencies": "sample string",
+          "source_citations": "sample string"
+        }
+      ],
+      "traceability_matrix": [
+        {
+          "requirement_id": "sample string",
+          "requirement_summary": "sample string",
+          "source_type": "sample string",
+          "source_reference": "sample string"
+        }
+      ],
+      "stakeholder_sentiment_summary": "sample string"
+    },
+    "conflicts": [
+      {
+        "conflict_id": "sample string",
+        "description": "sample string",
+        "source_a": "sample string",
+        "source_a_excerpt": "sample string",
+        "source_b": "sample string",
+        "source_b_excerpt": "sample string",
+        "affected_section": "sample string",
+        "suggested_resolution": "sample string"
+      }
+    ],
+    "metadata": {
+      "total_sources_analyzed": 0,
+      "total_requirements_extracted": 0,
+      "total_conflicts_detected": 0,
+      "generation_timestamp": "sample string"
+    }
+  }
+}
